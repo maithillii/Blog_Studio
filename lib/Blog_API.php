@@ -494,10 +494,21 @@ function blog_make_image(string $topic, string $site, string $detail, string $au
     $origin = ($https ? 'https' : 'http') . '://' . $host;
 
     return [
-        'url'   => $origin . '/BlogStudio/uploads/' . $name,
+        'url'   => $origin . blog_app_base_path() . '/uploads/' . $name,
         'error' => '',
         'model' => (string) ($result['model_used'] ?? ''),
     ];
+}
+
+/**
+ * Web path of the Blog Studio folder (e.g. "/Blog_Studio"), worked out from the
+ * running script, so image URLs work whatever the folder is called.
+ */
+function blog_app_base_path(): string
+{
+    $script = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_NAME'] ?? ''));
+    $base = rtrim(str_replace('\\', '/', dirname($script)), '/');
+    return ($base === '.' || $base === '/') ? '' : $base;
 }
 
 function blog_is_quota_error(string $err): bool
