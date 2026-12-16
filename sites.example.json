@@ -1,0 +1,14 @@
+[
+    {
+        "id": "dummy-site",
+        "name": "Dummy Site",
+        "database": "dummy_site",
+        "website": "http://localhost/DummySite/"
+    },
+    {
+        "id": "dummy-site-2",
+        "name": "Dummy Site",
+        "database": "dummy_site",
+        "website": "http://localhost/DummySite/"
+    }
+]

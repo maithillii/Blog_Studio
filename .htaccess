@@ -1,0 +1,22 @@
+DirectoryIndex index.php
+
+# Pass the Authorization header through to PHP (needed for login on some hosts)
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+
+<Files "config.php">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>
+
+<Files "sites.json">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>
+
+<Files ".env">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</Files>
